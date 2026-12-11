@@ -1,0 +1,11 @@
+@SquidsApi_HostAddress = http://localhost:5162
+
+GET {{SquidsApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{SquidsApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

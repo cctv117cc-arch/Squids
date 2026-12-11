@@ -5,6 +5,10 @@ using Sqids;
 [AttributeUsage(AttributeTargets.Property)]
 public class SqidAttribute : Attribute { }
 
+/// <summary>
+/// JsonConverterFactory for properties marked with [Sqid] attribute, to automatically encode/decode 
+/// the integer ID to/from Sqid string during JSON serialization/deserialization.
+/// </summary>
 public class SqidConverterFactory : JsonConverterFactory
 {
     private readonly SqidsEncoder<int> _sqids;

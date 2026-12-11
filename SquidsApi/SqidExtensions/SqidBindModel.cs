@@ -3,6 +3,9 @@ using Sqids;
 
 namespace SquidsApi.SqidExtensions;
 
+/// <summary>
+/// Model binder for parameters marked with [FromSqid] attribute, to automatically decode the Sqid string into an integer ID.
+/// </summary>
 public class SqidBindModel: IModelBinder
 {
     private readonly SqidsEncoder<int> _sqids;

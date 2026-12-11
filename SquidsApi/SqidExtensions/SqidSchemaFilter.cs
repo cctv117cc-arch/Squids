@@ -1,13 +1,15 @@
 ﻿using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
-using Swashbuckle.AspNetCore.SwaggerGen;
 using System.Reflection;
 using System.Text.Json.Nodes;
 
 namespace SquidsApi.SqidExtensions;
 
-
+/// <summary>
+/// For openAPI schema transformation, to change the type of properties/parameters 
+/// that are marked with [Sqid] or [FromSqid] from int to string in the generated OpenAPI documentation.
+/// </summary>
 public class SqidSchemaFilter : IOpenApiSchemaTransformer
 {
     public Task TransformAsync(

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Sqids;
+using SquidsApi.Exceptions;
 
 namespace SquidsApi.SqidExtensions;
 
@@ -46,8 +47,9 @@ public class SqidBindModel: IModelBinder
                 }
                 else
                 {
-                    bindingContext.ModelState.AddModelError(bindingContext.ModelName, $"ID '{hash}' không hợp lệ.");
-                    return Task.CompletedTask;
+                    throw new InvalidSqidException($"ID '{hash}' không hợp lệ.");
+                    //bindingContext.ModelState.AddModelError(bindingContext.ModelName, $"ID '{hash}' không hợp lệ.");
+                    //return Task.CompletedTask;
                 }
             }
 
@@ -73,7 +75,7 @@ public class SqidBindModel: IModelBinder
         }
         else
         {
-            bindingContext.ModelState.AddModelError(bindingContext.ModelName, $"ID '{singleHash}' không hợp lệ.");
+            throw new InvalidSqidException($"ID '{singleHash}' không hợp lệ.");
         }
 
         return Task.CompletedTask;

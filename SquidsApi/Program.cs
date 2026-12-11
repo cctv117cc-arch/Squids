@@ -2,6 +2,7 @@
 using Scalar.AspNetCore;
 using Sqids;
 using SquidsApi.SqidExtensions;
+using SquidsApi.Exceptions;
 using System.Text.Json.Serialization.Metadata;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -43,8 +44,12 @@ builder.Services.AddOpenApi(options => {
 });
 
 builder.Services.AddSingleton(sqidsEncoder);
+builder.Services.AddExceptionHandler<SqidExceptionHandler>();
+builder.Services.AddProblemDetails();
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

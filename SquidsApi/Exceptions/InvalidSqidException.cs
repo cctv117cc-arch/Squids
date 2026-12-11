@@ -23,12 +23,13 @@ public sealed class SqidExceptionHandler : IExceptionHandler
         httpContext.Response.StatusCode = StatusCodes.Status404NotFound;
 
         // Trả về chuẩn ProblemDetails 404 giống hệt khi gọi return NotFound()
-        await httpContext.Response.WriteAsJsonAsync(new ProblemDetails
-        {
-            Status = StatusCodes.Status404NotFound,
-            Title = "Not Found",
-            Detail = "Not Found"
-        }, cancellationToken);
+        //await httpContext.Response.WriteAsJsonAsync(new ProblemDetails
+        //{
+        //    Status = StatusCodes.Status404NotFound,
+        //    Title = "Not Found",
+        //    Detail = "Not Found"
+        //}, cancellationToken);
+        httpContext.Response.Redirect("/404");
 
         return true;
     }

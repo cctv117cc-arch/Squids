@@ -17,12 +17,11 @@ public sealed class SqidExceptionHandler : IExceptionHandler
     {
         if (exception is not InvalidSqidException)
         {
-            return false; // Nhường cho các handler khác xử lý nếu không phải lỗi Sqid
+            return false; 
         }
 
         httpContext.Response.StatusCode = StatusCodes.Status404NotFound;
 
-        // Trả về chuẩn ProblemDetails 404 giống hệt khi gọi return NotFound()
         //await httpContext.Response.WriteAsJsonAsync(new ProblemDetails
         //{
         //    Status = StatusCodes.Status404NotFound,

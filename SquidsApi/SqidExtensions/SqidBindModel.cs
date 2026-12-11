@@ -29,7 +29,7 @@ public class SqidBindModel: IModelBinder
 
         bindingContext.ModelState.SetModelValue(bindingContext.ModelName, valueProviderResult);
 
-        // TRƯỜNG HỢP 1: Kiểu danh sách (List<int>, IEnumerable<int>, int[])
+        // 
         if (modelType == typeof(List<int>) || modelType == typeof(IEnumerable<int>) || modelType == typeof(int[]))
         {
             var decodedList = new List<int>();
@@ -58,7 +58,7 @@ public class SqidBindModel: IModelBinder
             return Task.CompletedTask;
         }
 
-        // TRƯỜNG HỢP 2: Kiểu đơn (int hoặc int?)
+        // 
         var singleHash = valueProviderResult.FirstValue;
         if (string.IsNullOrWhiteSpace(singleHash))
         {
@@ -81,7 +81,7 @@ public class SqidBindModel: IModelBinder
         return Task.CompletedTask;
     }
 
-    // Hàm giải mã kèm kiểm tra tính hợp lệ (Canonical check)
+    // 
     private bool TryDecodeStrict(string hash, out int id)
     {
         id = 0;

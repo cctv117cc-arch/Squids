@@ -17,18 +17,18 @@ public class SqidSchemaFilter : IOpenApiSchemaTransformer
          OpenApiSchemaTransformerContext context,
          CancellationToken cancellationToken)
     {
-        // 1. Kiểm tra nếu là thuộc tính trong Request/Response DTO (gắn [Sqid])
+        // 
         var hasSqidAttr = context.JsonPropertyInfo?.AttributeProvider?
             .IsDefined(typeof(SqidAttribute), inherit: true) == true;
 
-        // 2. Kiểm tra nếu là tham số trên Route/Query của Controller (gắn [FromSqid])
+        // 
         var hasFromSqidAttr = false;
         if (context.ParameterDescription?.ParameterDescriptor is ControllerParameterDescriptor paramDesc)
         {
             hasFromSqidAttr = paramDesc.ParameterInfo.GetCustomAttribute<FromSqidAttribute>() != null;
         }
 
-        // Nếu không gắn attribute nào thì bỏ qua
+        // 
         if (!hasSqidAttr && !hasFromSqidAttr)
         {
             return Task.CompletedTask;
@@ -36,10 +36,10 @@ public class SqidSchemaFilter : IOpenApiSchemaTransformer
 
         var targetType = context.JsonTypeInfo.Type;
 
-        // Xóa format "int32" mặc định của kiểu int
+        // 
         schema.Format = null;
 
-        // Trường hợp 1: Mảng hoặc List<int>
+        // 
         if (targetType == typeof(List<int>) || targetType == typeof(IEnumerable<int>) || targetType == typeof(int[]))
         {
             schema.Type = JsonSchemaType.Array;
@@ -49,7 +49,7 @@ public class SqidSchemaFilter : IOpenApiSchemaTransformer
                 Example = JsonValue.Create("B4aajs9Q")
             };
         }
-        // Trường hợp 2: int hoặc int?
+        // 
         else
         {
             var isNullable = targetType == typeof(int?) || (schema.Type?.HasFlag(JsonSchemaType.Null) == true);

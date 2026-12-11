@@ -44,7 +44,7 @@ public class SqidConverterFactory : JsonConverterFactory
         throw new NotSupportedException($"Không hỗ trợ kiểu {typeToConvert}");
     }
 
-    // Hàm giải mã dùng chung kèm kiểm tra tính hợp lệ (Canonical check)
+    // 
     private static int DecodeStrict(SqidsEncoder<int> sqids, string? hash)
     {
         if (string.IsNullOrWhiteSpace(hash))
@@ -57,7 +57,7 @@ public class SqidConverterFactory : JsonConverterFactory
         return decoded[0];
     }
 
-    // 1. Xử lý cho int
+    // 
     private class IntSqidConverter(SqidsEncoder<int> sqids) : JsonConverter<int>
     {
         public override int Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
@@ -67,7 +67,7 @@ public class SqidConverterFactory : JsonConverterFactory
             => writer.WriteStringValue(sqids.Encode(value));
     }
 
-    // 2. Xử lý cho int? (Cho phép null)
+    // 
     private class NullableIntSqidConverter(SqidsEncoder<int> sqids) : JsonConverter<int?>
     {
         public override int? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
@@ -86,7 +86,7 @@ public class SqidConverterFactory : JsonConverterFactory
         }
     }
 
-    // 3. Xử lý cho List<int> và IEnumerable<int>
+    //
     private class ListIntSqidConverter(SqidsEncoder<int> sqids) : JsonConverter<List<int>>
     {
         public override List<int> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
@@ -114,7 +114,7 @@ public class SqidConverterFactory : JsonConverterFactory
         }
     }
 
-    // 4. Xử lý cho mảng int[]
+    //
     private class ArrayIntSqidConverter(SqidsEncoder<int> sqids) : JsonConverter<int[]>
     {
         private readonly ListIntSqidConverter _listConverter = new(sqids);
